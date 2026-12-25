@@ -328,7 +328,7 @@ var BGM={odayaka:new Audio('bgm/odayaka.mp3'),bukimi:new Audio('bgm/bukimi.mp3')
 document.getElementById('again').onclick=function(){document.getElementById('over').classList.add('hide');newGame()};
 newGame();mode='title';
 requestAnimationFrame(frame);
-var PC_TEXT={'小部屋':'小さな部屋。エアコンの音がする。','大部屋':'ふたつの階にまたがる、にぎやかな家。','点心屋':'せいろの湯気が立つ、朝ごはんの店。','診療所':'白いタイルの、町のお医者さん。','看板':'さびついても、まだ文字が見える町の目印。','せいろ':'ほかほかの点心が、ずっと蒸されている。','ちょうちん':'夜になると、ぽっとあかりがともる。','ひろば':'洗濯物が風にゆれる、屋上の物干し場。','階だん':'家と家をつなぐ、外の階段。','テトI':'さびた家。住人の いえが集まったもの。'};
+var PC_TEXT={'小部屋':'小さな部屋。エアコンの音がする。','大部屋':'ふたつの階にまたがる、にぎやかな家。','点心屋':'せいろの湯気が立つ、朝ごはんの店。','診療所':'白いタイルの、町のお医者さん。','看板':'さびついても、まだ文字が見える町の目印。','せいろ':'ほかほかの点心が、ずっと蒸されている。','ちょうちん':'夜になると、ぽっとあかりがともる。','ひろば':'洗濯物が風にゆれる、屋上の物干し場。','階だん':'家と家をつなぐ、外の階段。','テトI':'さびた家。住人のいえが集まったもの。'};
 document.getElementById('pcBtn').addEventListener('click',function(){var L=document.getElementById('pcsList');L.innerHTML='';var names=NORMAL.map(function(p){return p.n}).concat(['テトI']);names.forEach(function(n){var v=IMGS[n]||IMGS['さび家'];var src=v?(typeof v==='string'?v:v.src):'';var d=document.createElement('div');d.className='pc';var lab=n==='テトI'?'さびた家（テトリス形）':n;d.innerHTML='<img src="'+src+'" alt=""><b>'+lab+'</b><br>'+(PC_TEXT[n]||'')+'';L.appendChild(d)});document.getElementById('pcs').classList.remove('hide')});
 document.getElementById('pcClose').addEventListener('click',function(){document.getElementById('pcs').classList.add('hide')});
 window.__t={get bodies(){return bodies},get world(){return world},get score(){return score},get mode(){return mode},drop:dropIt,topY:topY,get cur(){return cur},rotate:rotate};
