@@ -231,7 +231,8 @@ function endGame(){
  document.getElementById('over').classList.remove('hide');
 }
 var acc=0,last=performance.now();
-function frame(now){
+function frame(now){requestAnimationFrame(frame);try{frameBody(now)}catch(e){console.error(e)}}
+function frameBody(now){
  var dt=Math.min(0.05,(now-last)/1000);last=now;
  if(mode==='play'){
   acc+=dt;var h=1/60,n=0;while(acc>=h&&n<5){world.step(h);acc-=h;n++}
@@ -242,7 +243,7 @@ function frame(now){
   var want=Math.max(0,topY()-6);camY+=(want-camY)*Math.min(1,dt*3);
  }
  if(cur&&mode==='play'){var rd=(cur.rotTo||0)-cur.rot;cur.rot+=rd*Math.min(1,dt*10);if(Math.abs(rd)<0.001)cur.rot=cur.rotTo||0}
- draw(now);requestAnimationFrame(frame);
+ draw(now);
 }
 function sx(x){return x*scale}
 function sy(y){return H0-(y-camY)*scale-scale*0.6}
