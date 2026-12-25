@@ -205,7 +205,7 @@ function mk(p,x,y,rot){var b=new Body(p.w,p.h,-1,x,y,0.7,SHAPES[p.n]);b.p=p;b.ro
 var GROUND_TOP=1.2;
 function newGame(){
  world=new World();bodies=[];popups=[];score=0;lost=0;camY=0;
- var g=new Body(4.4,0.8,1e10,VW/2,GROUND_TOP-0.4,0.9);g.ground=true;world.bodies.push(g);
+ var g=new Body(6.4,0.8,1e10,VW/2,GROUND_TOP-0.4,0.9);g.ground=true;world.bodies.push(g);
  world.onHit=function(a,b,c){var x=[a,b];var o=x.filter(function(q){return !q.ground&&q.waiting})[0];if(o){o.waiting=false;popups.push({t:performance.now(),x:c.px,y:c.py+0.6,s:'いいよ！'})}};
  nextP=pick();spawn();
  document.getElementById('h').textContent=0;updLives();mode='play';
