@@ -197,7 +197,7 @@ var world,cur,nextP,mode,best=0,score=0,lost=0,camY=0,bodies,popups,t0,heldX=4.5
 try{best=+localStorage.getItem('tsumi_best')||0}catch(e){}
 document.getElementById('best').textContent=best;
 var NORMAL=PIECES.slice();var TETDEF=[{n:'テトI',c:'#5bc0de',cells:[[0,0],[1,0],[2,0],[3,0]]},{n:'テトO',c:'#f2d03b',cells:[[0,0],[1,0],[0,1],[1,1]]},{n:'テトT',c:'#9b6bc2',cells:[[0,0],[1,0],[2,0],[1,1]]},{n:'テトS',c:'#6cc070',cells:[[1,0],[2,0],[0,1],[1,1]]},{n:'テトZ',c:'#e05555',cells:[[0,0],[1,0],[1,1],[2,1]]},{n:'テトJ',c:'#4a6fd1',cells:[[0,0],[0,1],[1,1],[2,1]]},{n:'テトL',c:'#f0a04b',cells:[[2,0],[0,1],[1,1],[2,1]]}];var TETS=TETDEF.map(function(d){var S=0.5;SHAPES[d.n]=d.cells.map(function(c){var x0=c[0]*S,y0=c[1]*S;return [[x0,y0],[x0+S,y0],[x0+S,y0+S],[x0,y0+S]]});var xs=d.cells.map(function(c){return c[0]}),ys=d.cells.map(function(c){return c[1]});return {n:d.n,w:(Math.max.apply(null,xs)-Math.min.apply(null,xs)+1)*S,h:(Math.max.apply(null,ys)-Math.min.apply(null,ys)+1)*S,c:d.c,k:'tet',S:S,cells:d.cells.map(function(c){return [c[0]*S+S/2,c[1]*S+S/2]})}});PIECES=PIECES.concat(TETS);PIECES.forEach(function(p){var c=shapeCG(SHAPES[p.n]);p.cgx=c[0];p.cgy=c[1]});
-function pick(){if(Math.random()<0.12)return TETS[Math.floor(Math.random()*TETS.length)];return NORMAL[Math.floor(Math.random()*NORMAL.length)]}
+function pick(){if(Math.random()<0.25)return TETS[Math.floor(Math.random()*TETS.length)];return NORMAL[Math.floor(Math.random()*NORMAL.length)]}
 function mk(p,x,y,rot){var b=new Body(p.w,p.h,-1,x,y,0.7,SHAPES[p.n]);b.p=p;b.rot=rot||0;return b}
 var GROUND_TOP=1.2;
 function newGame(){
