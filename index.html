@@ -209,19 +209,19 @@ function newGame(){
  nextP=pick();spawn();
  document.getElementById('h').textContent=0;updLives();mode='play';
 }
-function spawn(){cur={p:nextP,x:heldX,rot:0};nextP=pick()}
+function spawn(){cur={p:nextP,x:heldX,rot:0,rotTo:0};nextP=pick()}
 function updLives(){document.getElementById('lives').textContent='おちた '+'●'.repeat(lost)+'○'.repeat(Math.max(0,3-lost))}
 function topY(){var m=GROUND_TOP;bodies.forEach(function(b){if(b.y>0.3&&Math.hypot(b.vx,b.vy)<1.2&&Math.abs(b.w)<1.5){var my=-1e9,c=Math.cos(b.rot),sn=Math.sin(b.rot);b.shapes.forEach(function(P){P.forEach(function(p){var yy=b.y+sn*p[0]+c*p[1];if(yy>my)my=yy})});m=Math.max(m,my)}});return m}
 function dropIt(){
  if(mode!=='play'||!cur||performance.now()-lastDropT<350)return;
  lastDropT=performance.now();
  var ty=topY();var y=Math.max(ty+4.5,GROUND_TOP+4.5);
- var b=mk(cur.p,cur.x,y,cur.rot);b.waiting=true;b.born=performance.now();
+ var b=mk(cur.p,cur.x,y,cur.rotTo);b.waiting=true;b.born=performance.now();
  world.bodies.push(b);bodies.push(b);
  popups.push({t:performance.now(),x:cur.x,y:y+1.2,s:'のせるよ！'});
  cur=null;setTimeout(function(){if(mode==='play')spawn()},500);
 }
-function rotate(){if(cur)cur.rot+=Math.PI/2}
+function rotate(){if(cur)cur.rotTo=(cur.rotTo||0)+Math.PI/2}
 function endGame(){
  mode='over';
  var f=score;if(f>best){best=f;try{localStorage.setItem('tsumi_best',best)}catch(e){}document.getElementById('best').textContent=best}
@@ -240,6 +240,7 @@ function frame(now){
   var f=Math.max(0,Math.floor((topY()-GROUND_TOP)/0.9+0.2)); if(f>score){score=f;document.getElementById('h').textContent=score}
   var want=Math.max(0,topY()-6);camY+=(want-camY)*Math.min(1,dt*3);
  }
+ if(cur&&mode==='play'){var rd=(cur.rotTo||0)-cur.rot;cur.rot+=rd*Math.min(1,dt*10);if(Math.abs(rd)<0.001)cur.rot=cur.rotTo||0}
  draw(now);requestAnimationFrame(frame);
 }
 function sx(x){return x*scale}
