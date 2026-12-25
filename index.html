@@ -37,11 +37,13 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9852c}
 #rot{position:absolute;right:12px;bottom:14px;width:64px;height:64px;padding:0;font-size:30px;display:flex;align-items:center;justify-content:center}
 #tip{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(12px,3.4vw,16px);opacity:.85;pointer-events:none}
 .result{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.badge{background:#7A2434;color:#ffe9a8;border-radius:999px;padding:6px 18px;font-size:16px;border:2px solid #ffe9a8;transform:rotate(-2deg)}.resImg{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25));transform:rotate(3deg)}.card{background:rgba(255,255,255,.1);border-radius:22px;padding:12px 22px;border:2px dashed rgba(255,233,168,.6);display:flex;flex-direction:column;align-items:center;gap:4px}.stat{color:#fff;font-size:15px}.stat b{color:#ffe9a8;font-size:18px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.share{background:#fff;color:#5a1d27;box-shadow:0 4px 0 #c9a77a}#shareMsg{color:#ffe9a8;min-height:1.2em;font-size:13px}
+
+.side{display:none}@media (min-width:820px) and (min-aspect-ratio:1/1){#stage{height:100%;max-width:none}.side{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;height:100%;background:linear-gradient(90deg,#2b1418,#3b1a22);color:#fff}.side h1{font-size:clamp(34px,4vw,56px)}.side .sub{background:rgba(40,12,20,.6);border-radius:18px;padding:12px 18px;max-width:420px}.side .credit{max-width:420px}}
 .big{font-size:clamp(40px,12vw,64px);color:#ffe9a8}
 </style>
 </head>
 <body>
-<div id="wrap"><div id="stage">
+<div id="wrap"><aside class="side l"><h1>つみつみ九梵城</h1><div class="sub">部屋をのせて、くーぼんじょうを高くしよう。<br>おちたら ざんねん。3つおちたら おしまい。</div><div class="sub tiny">ゆびで よこに うごかして、はなすと おちるよ。<br>↻で まわせるよ。（キーボード：←→ ↓ R）</div></aside><div id="stage">
 <canvas id="c"></canvas>
 <div id="hud"><div>たかさ<br><b id="h">0</b>階</div><div style="text-align:right">ベスト<br><b id="best">0</b>階<br><span id="lives"></span></div></div>
 <button id="rot" aria-label="まわす">↻</button>
@@ -64,7 +66,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9852c}
 <div class="tiny" id="shareMsg"></div>
 </div>
 </div>
-</div></div>
+</div><aside class="side r"><div class="credit"><b>BON CREATIONS</b><br>ボンたちの世界を、ゲームや小説や絵など、いろいろな形にしてつくっています。<br><a href="https://bon-creations.github.io/museum/" target="_blank" rel="noopener">ボンちゃんの小さな博物館へ</a></div><nav class="ext"><a href="https://bon-creations.github.io/bonpedia/bp_g22-bonka.html" target="_blank" rel="noopener">九梵城のこと</a><a href="https://bon-creations.github.io/bonpedia/bp_a1.html" target="_blank" rel="noopener">ボン界とは</a></nav></aside></div>
 <script>
 "use strict";
 /* ===== Box2D-Lite風 物理 (四角だけ) ===== */
