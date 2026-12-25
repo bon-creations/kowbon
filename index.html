@@ -196,8 +196,8 @@ var PIECES=[
 var world,cur,nextP,mode,best=0,score=0,lost=0,camY=0,bodies,popups,t0,heldX=4.5,pointer=false,drop=null,lastDropT=0;
 try{best=+localStorage.getItem('tsumi_best')||0}catch(e){}
 document.getElementById('best').textContent=best;
-PIECES.forEach(function(p){var c=shapeCG(SHAPES[p.n]);p.cgx=c[0];p.cgy=c[1]});
-function pick(){return PIECES[Math.floor(Math.random()*PIECES.length)]}
+var NORMAL=PIECES.slice();var TETDEF=[{n:'テトI',c:'#5bc0de',cells:[[0,0],[1,0],[2,0],[3,0]]},{n:'テトO',c:'#f2d03b',cells:[[0,0],[1,0],[0,1],[1,1]]},{n:'テトT',c:'#9b6bc2',cells:[[0,0],[1,0],[2,0],[1,1]]},{n:'テトS',c:'#6cc070',cells:[[1,0],[2,0],[0,1],[1,1]]},{n:'テトZ',c:'#e05555',cells:[[0,0],[1,0],[1,1],[2,1]]},{n:'テトJ',c:'#4a6fd1',cells:[[0,0],[0,1],[1,1],[2,1]]},{n:'テトL',c:'#f0a04b',cells:[[2,0],[0,1],[1,1],[2,1]]}];var TETS=TETDEF.map(function(d){var S=0.5;SHAPES[d.n]=d.cells.map(function(c){var x0=c[0]*S,y0=c[1]*S;return [[x0,y0],[x0+S,y0],[x0+S,y0+S],[x0,y0+S]]});var xs=d.cells.map(function(c){return c[0]}),ys=d.cells.map(function(c){return c[1]});return {n:d.n,w:(Math.max.apply(null,xs)-Math.min.apply(null,xs)+1)*S,h:(Math.max.apply(null,ys)-Math.min.apply(null,ys)+1)*S,c:d.c,k:'tet',S:S,cells:d.cells.map(function(c){return [c[0]*S+S/2,c[1]*S+S/2]})}});PIECES=PIECES.concat(TETS);PIECES.forEach(function(p){var c=shapeCG(SHAPES[p.n]);p.cgx=c[0];p.cgy=c[1]});
+function pick(){if(Math.random()<0.12)return TETS[Math.floor(Math.random()*TETS.length)];return NORMAL[Math.floor(Math.random()*NORMAL.length)]}
 function mk(p,x,y,rot){var b=new Body(p.w,p.h,-1,x,y,0.7,SHAPES[p.n]);b.p=p;b.rot=rot||0;return b}
 var GROUND_TOP=1.2;
 function newGame(){
@@ -242,9 +242,10 @@ function frame(now){
 }
 function sx(x){return x*scale}
 function sy(y){return H0-(y-camY)*scale-scale*0.6}
+function drawTet(p){var sz=p.S*scale;cx.lineWidth=Math.max(2,scale*0.02);cx.strokeStyle='#3b1a20';cx.lineJoin='round';p.cells.forEach(function(c){var dx=(c[0]-p.cgx)*scale,dy=-(c[1]-p.cgy)*scale;cx.fillStyle=p.c;rr(dx-sz/2+1,dy-sz/2+1,sz-2,sz-2,sz*0.15);cx.fill();cx.stroke();cx.fillStyle='rgba(255,255,255,.25)';cx.fillRect(dx-sz/2+3,dy-sz/2+3,sz-6,sz*0.2)})}
 function drawBody(p,x,y,rot,alpha){
  cx.save();cx.translate(sx(x),sy(y));cx.rotate(-rot);cx.globalAlpha=alpha==null?1:alpha;
- var w=p.w*scale,h=p.h*scale;var im=IMGS[p.n];if(im&&im.complete&&im.naturalWidth){drawFit(im,w,h,-p.cgx*scale,p.cgy*scale);cx.restore();return}
+ var w=p.w*scale,h=p.h*scale;if(p.k==='tet'){drawTet(p);cx.restore();return}var im=IMGS[p.n];if(im&&im.complete&&im.naturalWidth){drawFit(im,w,h,-p.cgx*scale,p.cgy*scale);cx.restore();return}
  cx.fillStyle=p.c;cx.strokeStyle='#3b1a20';cx.lineWidth=Math.max(2,scale*0.06);cx.lineJoin='round';
  rr(-w/2,-h/2,w,h,scale*0.08);cx.fill();cx.stroke();
  cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(-w/2+3,-h/2+3,w-6,h*0.18);
@@ -293,7 +294,8 @@ function drawBodyAbs(p,X,Y){
  // 画面座標指定のコピー描画
  var oy=camY,sv=scale;
  cx.save();cx.translate(X,Y);var w=p.w*scale,h=p.h*scale;
- var im=IMGS[p.n];if(im&&im.complete&&im.naturalWidth){drawFit(im,w,h,-p.cgx*scale,p.cgy*scale);cx.restore();return}
+ if(p.k==='tet'){drawTet(p);cx.restore();return}
+var im=IMGS[p.n];if(im&&im.complete&&im.naturalWidth){drawFit(im,w,h,-p.cgx*scale,p.cgy*scale);cx.restore();return}
  cx.fillStyle=p.c;cx.strokeStyle='#3b1a20';cx.lineWidth=2;rr(-w/2,-h/2,w,h,4);cx.fill();cx.stroke();cx.restore();
 }
 function worldX(clientX){var r=cv.getBoundingClientRect();return (clientX-r.left)/r.width*VW}
