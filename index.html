@@ -218,7 +218,7 @@ function dropIt(){
  var ty=topY();var y=Math.max(ty+4.5,GROUND_TOP+4.5);
  var b=mk(cur.p,cur.x,y,cur.rotTo);b.waiting=true;b.born=performance.now();
  world.bodies.push(b);bodies.push(b);
- popups.push({t:performance.now(),x:cur.x,y:y+1.2,s:'のせるよ！'});
+ popups.push({t:performance.now(),x:cur.x,y:y+1.2,s:'のせるよ！'});if(cur.p.n==='さび家'){popups.push({t:performance.now()+500,x:cur.x,y:y+2.2,s:'さびた家：住人の くらい家'})}
  cur=null;setTimeout(function(){if(mode==='play')spawn()},500);
 }
 function rotate(){if(cur)cur.rotTo=(cur.rotTo||0)+Math.PI/2}
