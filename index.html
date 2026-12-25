@@ -138,6 +138,7 @@ Arbiter.prototype.pre=function(inv){
   var kt=a.inv+b.inv+a.invI*(c.r1x*c.r1x+c.r1y*c.r1y-rt1*rt1)+b.invI*(c.r2x*c.r2x+c.r2y*c.r2y-rt2*rt2);
   c.mT=1/kt;
   c.bias=c.sep>0?-c.sep*inv:-K_BIAS*inv*Math.min(0,c.sep+K_PEN);
+  var pdvx=b.vx-b.w*c.r2y-a.vx+a.w*c.r1y,pdvy=b.vy+b.w*c.r2x-a.vy-a.w*c.r1x;c.vn0=pdvx*c.nx+pdvy*c.ny;
   var Px=c.Pn*c.nx+c.Pt*tx,Py=c.Pn*c.ny+c.Pt*ty;
   a.vx-=a.inv*Px;a.vy-=a.inv*Py;a.w-=a.invI*(c.r1x*Py-c.r1y*Px);
   b.vx+=b.inv*Px;b.vy+=b.inv*Py;b.w+=b.invI*(c.r2x*Py-c.r2y*Px);
@@ -148,7 +149,7 @@ Arbiter.prototype.apply=function(){
  for(var i=0;i<this.cs.length;i++){var c=this.cs[i];
   var dvx=b.vx-b.w*c.r2y-a.vx+a.w*c.r1y, dvy=b.vy+b.w*c.r2x-a.vy-a.w*c.r1x;
   var vn=dvx*c.nx+dvy*c.ny;
-  var dPn=c.mN*(-vn+c.bias);
+  var dPn=c.mN*(-vn+c.bias+(c.vn0<-1?-0.15*c.vn0:0));
   var Pn0=c.Pn;c.Pn=Math.max(Pn0+dPn,0);dPn=c.Pn-Pn0;
   var Px=dPn*c.nx,Py=dPn*c.ny;
   a.vx-=a.inv*Px;a.vy-=a.inv*Py;a.w-=a.invI*(c.r1x*Py-c.r1y*Px);
