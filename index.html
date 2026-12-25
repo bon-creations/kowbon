@@ -213,8 +213,10 @@ function newGame(){
 function spawn(){cur={p:nextP,x:heldX,rot:0,rotTo:0};nextP=pick()}
 function updLives(){document.getElementById('lives').textContent='おちた '+'●'.repeat(lost)+'○'.repeat(Math.max(0,3-lost))}
 function topY(){var m=GROUND_TOP;bodies.forEach(function(b){if(b.y>0.3&&Math.hypot(b.vx,b.vy)<1.2&&Math.abs(b.w)<1.5){var my=-1e9,c=Math.cos(b.rot),sn=Math.sin(b.rot);b.shapes.forEach(function(P){P.forEach(function(p){var yy=b.y+sn*p[0]+c*p[1];if(yy>my)my=yy})});m=Math.max(m,my)}});return m}
+var calmT=0,lastWaitT=0;
 function dropIt(){
  if(mode!=='play'||!cur||performance.now()-lastDropT<350)return;
+ if(calmT<0.6){if(performance.now()-lastWaitT>900){lastWaitT=performance.now();popups.push({t:performance.now(),x:cur.x,y:GROUND_TOP+4,s:'まだ ゆれてる…'})}return}
  lastDropT=performance.now();
  var ty=topY();var y=Math.max(ty+4.5,GROUND_TOP+4.5);
  var b=mk(cur.p,cur.x,y,cur.rotTo);b.waiting=true;b.born=performance.now();
@@ -236,6 +238,7 @@ function frameBody(now){
  var dt=Math.min(0.05,(now-last)/1000);last=now;
  if(mode==='play'){
   acc+=dt;var h=1/60,n=0;while(acc>=h&&n<5){world.step(h);acc-=h;n++}
+  var calm=true;for(var ci=0;ci<bodies.length;ci++){var cb=bodies[ci];if(Math.abs(cb.vx)>0.05||Math.abs(cb.vy)>0.05||Math.abs(cb.w)>0.1){calm=false;break}}calmT=calm?calmT+dt:0;
   // 落下判定
   for(var i=bodies.length-1;i>=0;i--){var b=bodies[i];
    if(b.y<-2){world.remove(b);bodies.splice(i,1);lost++;updLives();popups.push({t:now,x:VW/2,y:camY+3,s:'おちた〜！'});if(lost>=3){endGame()}}}
