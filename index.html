@@ -296,7 +296,7 @@ function draw(now){
  if(world){
   world.bodies.forEach(function(b){if(b.ground){cx.save();cx.translate(sx(b.x),sy(b.y));cx.fillStyle='#6f5a4a';cx.strokeStyle='#3b1a20';cx.lineWidth=3;rr(-b.W*scale/2,-b.H*scale/2,b.W*scale,b.H*scale,6);cx.fill();cx.stroke();cx.fillStyle='#fff';cx.font='bold '+Math.round(scale*0.3)+'px sans-serif';cx.textAlign='center';cx.fillText('城あと',0,scale*0.1);cx.restore()}else drawBody(b.p,b.x,b.y,b.rot)});
   if(cur&&mode==='play'){var ty=Math.max(topY(),GROUND_TOP)+4.5;cx.save();cx.setLineDash([6,8]);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=2;cx.beginPath();cx.moveTo(sx(cur.x),sy(ty));cx.lineTo(sx(cur.x),sy(GROUND_TOP-0.2));cx.stroke();cx.restore();
-   var pp=cur.p,rot=cur.rot;drawBody(Math.abs(Math.sin(rot))>0.5?{n:pp.n,w:pp.h,h:pp.w,c:pp.c,k:pp.k}:pp,cur.x,ty,0,0.95)}
+   drawBody(cur.p,cur.x,ty,cur.rot,0.95)}
   if(nextP&&mode==='play'){cx.fillStyle='rgba(0,0,0,.35)';rr(W0-scale*2.2,scale*2.3,scale*2,scale*1.5,10);cx.fill();cx.fillStyle='#fff';cx.font=Math.round(scale*0.28)+'px sans-serif';cx.textAlign='center';cx.fillText('つぎ',W0-scale*1.2,scale*2.65);
    var s0=Math.min(1,scale*1.3/(nextP.w*scale),scale*0.85/(nextP.h*scale));var sv=scale;scale=scale*s0*0.8;cx.save();drawBodyAbs(nextP,W0-sv*1.2,sv*3.2);cx.restore();scale=sv}
  }
