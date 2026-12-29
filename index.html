@@ -35,7 +35,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9852c}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 12px;pointer-events:none;font-size:clamp(14px,4vw,20px)}
 #hud b{font-size:clamp(26px,8vw,40px);color:#ffe9a8;text-shadow:0 2px 0 #7A2434}
 #rot{position:absolute;right:12px;bottom:14px;width:64px;height:64px;padding:0;font-size:30px;display:flex;align-items:center;justify-content:center}
-#tip{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(12px,3.4vw,16px);opacity:.85;pointer-events:none}
+#tools{position:absolute;left:12px;bottom:14px;display:flex;gap:8px;z-index:3}#tools button{width:52px;height:52px;border-radius:50%;font-size:22px;padding:0;display:flex;align-items:center;justify-content:center}#stage:has(#title:not(.hide)) #tools{display:none}#pauseNote{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,12,20,.35);color:#ffe9a8;font-size:28px;font-weight:bold;pointer-events:none;z-index:2}#pauseNote.on{display:flex}#tip{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(12px,3.4vw,16px);opacity:.85;pointer-events:none}
 .result{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}.badge{background:#7A2434;color:#ffe9a8;border-radius:999px;padding:6px 18px;font-size:16px;border:2px solid #ffe9a8;transform:rotate(-2deg)}.resImg{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25));transform:rotate(3deg)}.card{background:rgba(255,255,255,.1);border-radius:22px;padding:12px 22px;border:2px dashed rgba(255,233,168,.6);display:flex;flex-direction:column;align-items:center;gap:4px}.stat{color:#fff;font-size:15px}.stat b{color:#ffe9a8;font-size:18px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.share{background:#fff;color:#5a1d27;box-shadow:0 4px 0 #c9a77a}#shareMsg{color:#ffe9a8;min-height:1.2em;font-size:13px}
 
 .side{display:none}@media (min-width:820px) and (min-aspect-ratio:1/1){#stage{height:100%;max-width:none}.side{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;height:100%;background:linear-gradient(90deg,#2b1418,#3b1a22);color:#fff}.side h1{font-size:clamp(34px,4vw,56px)}.side .sub{background:rgba(40,12,20,.6);border-radius:18px;padding:12px 18px;max-width:420px}.side .credit{max-width:420px}}
@@ -50,16 +50,21 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9852c}
 <canvas id="c"></canvas>
 <div id="hud"><div>たかさ<br><b id="h">0</b>階</div><div style="text-align:right">ベスト<br><b id="best">0</b>階<br><span id="lives"></span></div></div>
 <button id="rot" aria-label="まわす">↻</button>
+<div id="tools"><button id="pauseBtn" aria-label="一時停止">⏸</button><button id="muteBtn" aria-label="音のオンオフ">🔊</button></div>
+<div id="pauseNote">一時停止中</div>
 <div id="tip">ゆびで ずらして はなすと「のせるよ」</div>
 <div class="ov" id="title">
 <h1>つみつみ九梵城</h1>
 <div class="sub">部屋をのせて、くーぼんじょうを高くしよう。<br>おちたら ざんねん。3つおちたら おしまい。</div>
 <div class="bgm" id="bgmsel"><span>BGM</span><button data-t="odayaka" class="on">おだやか</button><button data-t="bukimi">ぶきみ</button></div>
 <button id="start">はじめる</button>
+<button id="guideBtn" style="background:transparent;color:#ffe9a8;border:1px solid #ffe9a8;box-shadow:none;font-size:15px;padding:8px 22px">あそびかた</button>
+<button id="resetBest" style="background:transparent;color:#ffe9a8;border:1px solid #ffe9a8;box-shadow:none;font-size:15px;padding:8px 22px">ベストをリセット</button>
 <button id="pcBtn" style="background:transparent;color:#ffe9a8;border:1px solid #ffe9a8;box-shadow:none;font-size:15px;padding:8px 22px">コマについて</button>
 <nav class="ext"><a href="https://bon-creations.github.io/bonpedia/bp_g22-bonka.html" target="_blank" rel="noopener">九梵城のこと</a><a href="https://bon-creations.github.io/bonpedia/bp_a1.html" target="_blank" rel="noopener">ボン界とは</a></nav>
 <div class="sub tiny">ゆびをよこに うごかして、はなすと おちるよ。<br>↻で まわせるよ。(キーボード: ←→ ↓ R)</div>
 </div>
+<div class="ov hide" id="guide" style="z-index:5"><h2 style="margin:0;color:#ffe9a8">あそびかた</h2><div class="sub" style="text-align:left;max-width:92%">ゆびで よこに ずらして、はなすと おちるよ。<br>↻ で まわせるよ。<br>⏸ で いちじていし。🔊 で おとの オンオフ。<br>ベストは タイトルの「ベストをリセット」で けせるよ。<br>キーボード：← → で うごかす、↓ か スペースで おとす、R で まわす。</div><button id="guideClose" style="background:#ffd36b">もどる</button></div>
 <div class="ov hide" id="pcs"><h2 style="margin:0;color:#ffe9a8">コマについて</h2><div class="pcs-list" id="pcsList"></div><button id="pcClose" style="background:#ffd36b">もどる</button></div>
 <div class="ov hide" id="over">
 <div class="result">
@@ -208,19 +213,24 @@ IMGS['さび家']=(function(){var i=new Image();i.src='parts/tin.webp';return i}
 function pick(){if(Math.random()<0.15)return TETS[Math.floor(Math.random()*TETS.length)];return NORMAL[Math.floor(Math.random()*NORMAL.length)]}
 function mk(p,x,y,rot){var b=new Body(p.w,p.h,-1,x,y,0.7,SHAPES[p.n]);b.p=p;b.rot=rot||0;return b}
 var GROUND_TOP=1.2;
-function newGame(){
+function newGame(){paused=false;updPause();
  world=new World();bodies=[];popups=[];score=0;lost=0;camY=0;
  var g=new Body(6.4,0.8,1e10,VW/2,GROUND_TOP-0.4,0.9);g.ground=true;world.bodies.push(g);
  world.onHit=function(a,b,c){var x=[a,b];var o=x.filter(function(q){return !q.ground&&q.waiting})[0];if(o){o.waiting=false;popups.push({t:performance.now(),x:c.px,y:c.py+0.6,s:'いいよ！'})}};
  nextP=pick();spawn();
  document.getElementById('h').textContent=0;updLives();mode='play';
 }
+var paused=false;
+function updPause(){document.getElementById('pauseNote').classList.toggle('on',paused);document.getElementById('pauseBtn').textContent=paused?'▶':'⏸'}
+function togglePause(){if(mode!=='play')return;paused=!paused;updPause()}
+var muted=false;try{muted=localStorage.getItem('tsumi-mute')==='1'}catch(e){}
+function applyMute(){Object.keys(BGM).forEach(function(k){BGM[k].muted=muted});document.getElementById('muteBtn').textContent=muted?'🔇':'🔊'}
 function spawn(){cur={p:nextP,x:heldX,rot:0,rotTo:0};nextP=pick()}
 function updLives(){document.getElementById('lives').textContent='おちた '+'●'.repeat(lost)+'○'.repeat(Math.max(0,3-lost))}
 function topY(){var m=GROUND_TOP;bodies.forEach(function(b){if(b.y>0.3&&Math.hypot(b.vx,b.vy)<1.2&&Math.abs(b.w)<1.5){var my=-1e9,c=Math.cos(b.rot),sn=Math.sin(b.rot);b.shapes.forEach(function(P){P.forEach(function(p){var yy=b.y+sn*p[0]+c*p[1];if(yy>my)my=yy})});m=Math.max(m,my)}});return m}
 var calmT=0,lastWaitT=0;
 function dropIt(){
- if(mode!=='play'||!cur||performance.now()-lastDropT<350)return;
+ if(mode!=='play'||!cur||paused||performance.now()-lastDropT<350)return;
  if(calmT<0.4){if(performance.now()-lastWaitT>900){lastWaitT=performance.now();popups.push({t:performance.now(),x:cur.x,y:GROUND_TOP+4,s:'まだ ゆれてる…'})}return}
  lastDropT=performance.now();
  var ty=topY();var y=Math.max(ty+4.5,GROUND_TOP+4.5);
@@ -229,7 +239,7 @@ function dropIt(){
  popups.push({t:performance.now(),x:cur.x,y:y+1.2,s:'のせるよ！'});
  cur=null;setTimeout(function(){if(mode==='play')spawn()},500);
 }
-function rotate(){if(cur)cur.rotTo=(cur.rotTo||0)+Math.PI/2}
+function rotate(){if(cur&&!paused)cur.rotTo=(cur.rotTo||0)+Math.PI/2}
 function endGame(){
  mode='over';
  var f=score;if(f>best){best=f;try{localStorage.setItem('tsumi_best',best)}catch(e){}document.getElementById('best').textContent=best}
@@ -241,7 +251,7 @@ var acc=0,last=performance.now();
 function frame(now){requestAnimationFrame(frame);try{frameBody(now)}catch(e){console.error(e)}}
 function frameBody(now){
  var dt=Math.min(0.05,(now-last)/1000);last=now;
- if(mode==='play'){
+ if(mode==='play'&&!paused){
   acc+=dt;var h=1/60,n=0;while(acc>=h&&n<5){world.step(h);acc-=h;n++}
   var calm=true;for(var ci=0;ci<bodies.length;ci++){var cb=bodies[ci];if(Math.abs(cb.vx)>0.05||Math.abs(cb.vy)>0.05||Math.abs(cb.w)>0.1){calm=false;break}}calmT=calm?calmT+dt:0;
   // 落下判定
@@ -312,14 +322,14 @@ var im=IMGS[p.n];if(im&&im.complete&&im.naturalWidth){drawFit(im,w,h,-p.cgx*scal
  cx.fillStyle=p.c;cx.strokeStyle='#3b1a20';cx.lineWidth=2;rr(-w/2,-h/2,w,h,4);cx.fill();cx.stroke();cx.restore();
 }
 function worldX(clientX){var r=cv.getBoundingClientRect();return (clientX-r.left)/r.width*VW}
-function onMove(e){if(mode!=='play'||!cur)return;heldX=Math.max(0.9,Math.min(VW-0.9,worldX(e.clientX)));cur.x=heldX}
+function onMove(e){if(mode!=='play'||!cur||paused)return;heldX=Math.max(0.9,Math.min(VW-0.9,worldX(e.clientX)));cur.x=heldX}
 cv.addEventListener('pointerdown',function(e){pointer=true;cv.setPointerCapture(e.pointerId);onMove(e)});
 cv.addEventListener('pointermove',function(e){if(pointer)onMove(e)});
 cv.addEventListener('pointerup',function(e){if(pointer){pointer=false;onMove(e);dropIt()}});
 document.getElementById('rot').addEventListener('click',function(e){e.stopPropagation();rotate()});
 document.getElementById('rot').addEventListener('pointerdown',function(e){e.stopPropagation()});
 window.addEventListener('keydown',function(e){
- if(mode!=='play'||!cur)return;
+ if(mode!=='play'||!cur||paused)return;
  if(e.key==='ArrowLeft'){heldX=Math.max(0.9,heldX-0.3);cur.x=heldX}
  else if(e.key==='ArrowRight'){heldX=Math.min(VW-0.9,heldX+0.3);cur.x=heldX}
  else if(e.key==='ArrowDown'||e.key===' '){dropIt();e.preventDefault()}
@@ -327,6 +337,14 @@ window.addEventListener('keydown',function(e){
 });
 var BGM={odayaka:new Audio('bgm/odayaka.mp3'),bukimi:new Audio('bgm/bukimi.mp3')};var curBgm='odayaka';try{curBgm=localStorage.getItem('tsumi-bgm')||'odayaka'}catch(e){}Object.keys(BGM).forEach(function(k){BGM[k].loop=true;BGM[k].volume=0.5});function setBgm(k){curBgm=k;try{localStorage.setItem('tsumi-bgm',k)}catch(e){}document.querySelectorAll('#bgmsel button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)})}setBgm(curBgm);document.querySelectorAll('#bgmsel button').forEach(function(b){b.onclick=function(){setBgm(b.dataset.t)}});document.getElementById('shareBtn').onclick=function(){var t='つみつみ九梵城で '+score+'階 のぼったよ！ https://bon-creations.github.io/kowbon/';var m=document.getElementById('shareMsg');if(navigator.share){navigator.share({text:t}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){m.textContent='コピーしたよ'}).catch(function(){m.textContent='コピーできなかったよ'})}else{m.textContent='このブラウザでは使えないよ'}};document.getElementById('toTitle').onclick=function(){mode='title';document.getElementById('over').classList.add('hide');document.getElementById('shareMsg').textContent='';document.getElementById('title').classList.remove('hide')};document.getElementById('start').onclick=function(){Object.keys(BGM).forEach(function(k){if(k!==curBgm){BGM[k].pause()}});var a=BGM[curBgm];try{a.currentTime=0;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}document.getElementById('title').classList.add('hide');newGame()};
 document.getElementById('again').onclick=function(){document.getElementById('over').classList.add('hide');newGame()};
+document.getElementById('pauseBtn').addEventListener('click',function(e){e.stopPropagation();togglePause()});
+document.getElementById('pauseBtn').addEventListener('pointerdown',function(e){e.stopPropagation()});
+document.getElementById('muteBtn').addEventListener('click',function(e){e.stopPropagation();muted=!muted;try{localStorage.setItem('tsumi-mute',muted?'1':'0')}catch(err){}applyMute()});
+document.getElementById('muteBtn').addEventListener('pointerdown',function(e){e.stopPropagation()});
+document.getElementById('resetBest').addEventListener('click',function(){best=0;try{localStorage.setItem('tsumi_best','0')}catch(e){}document.getElementById('best').textContent=0;this.textContent='リセットしたよ'});
+document.getElementById('guideBtn').addEventListener('click',function(){document.getElementById('guide').classList.remove('hide')});
+document.getElementById('guideClose').addEventListener('click',function(){document.getElementById('guide').classList.add('hide')});
+applyMute();
 newGame();mode='title';
 requestAnimationFrame(frame);
 var PC_TEXT={'小部屋':'小さな部屋。エアコンの音がする。','大部屋':'ふたつの階にまたがる、にぎやかな家。','点心屋':'せいろの湯気が立つ、朝ごはんの店。','診療所':'白いタイルの、町のお医者さん。','看板':'さびついても、まだ文字が見える町の目印。','せいろ':'ほかほかの点心が、ずっと蒸されている。','ちょうちん':'夜になると、ぽっとあかりがともる。','ひろば':'洗濯物が風にゆれる、屋上の物干し場。','階だん':'家と家をつなぐ、外の階段。','テトI':'さびた家。住人のいえが集まったもの。'};
