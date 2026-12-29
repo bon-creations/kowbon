@@ -154,7 +154,7 @@ Arbiter.prototype.apply=function(){
  for(var i=0;i<this.cs.length;i++){var c=this.cs[i];
   var dvx=b.vx-b.w*c.r2y-a.vx+a.w*c.r1y, dvy=b.vy+b.w*c.r2x-a.vy-a.w*c.r1x;
   var vn=dvx*c.nx+dvy*c.ny;
-  var dPn=c.mN*(-vn+c.bias+(c.vn0<-1?-0.15*c.vn0:0));
+  var dPn=c.mN*(-vn+c.bias+(c.vn0<-2?-0.05*c.vn0:0));
   var Pn0=c.Pn;c.Pn=Math.max(Pn0+dPn,0);dPn=c.Pn-Pn0;
   var Px=dPn*c.nx,Py=dPn*c.ny;
   a.vx-=a.inv*Px;a.vy-=a.inv*Py;a.w-=a.invI*(c.r1x*Py-c.r1y*Px);
